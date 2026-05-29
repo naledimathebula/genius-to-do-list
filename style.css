@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    
+}
+body {
+    font-family: Arial, sans-serif;
+     margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    color: white;
+}
+
+#myVideo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+h1 {
+    padding: 20px;
+}
+
+.container {
+    background-color: rgba(38, 43, 41, 0.85);
+    width: 90%;
+    max-width: 300px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    margin: 20px auto;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#taskInput {
+    width: 100%;
+    padding: 11px 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid #acc053;
+    border-radius: 6px;
+    font-size: 15px;
+    color: white;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#taskInput::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+#taskInput:focus {
+    border-color: #c8e86a;
+    box-shadow: 0 0 0 3px rgba(172, 192, 83, 0.15);
+}
+
+#dueDateInput {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    outline: none;
+    cursor: pointer;
+    color-scheme: dark;
+    transition: border-color 0.3s;
+}
+
+#dueDateInput:focus {
+    border-color: #acc053;
+    color: white;
+}
+
+/* ── Button grid ── */
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* ── Base button ── */
+.input-container button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+    color: rgb(62, 172, 192);
+}
+
+.input-container button:active {
+    transform: scale(0.97);
+}
+
+/* ── Add Task — primary accent ── */
+#addTaskButton {
+    background-color: #acc053;
+    color: #1a1a1a;
+    grid-column: 1 / -1;   /* full width */
+    font-size: 15px;
+    padding: 12px;
+    letter-spacing: 0.05em;
+}
+
+#addTaskButton:hover {
+    background-color: #c8e86a;
+    box-shadow: 0 4px 14px rgba(172, 192, 83, 0.35);
+}
+
+
+
+
+/* ── Save Tasks ── */
+#saveTasksButton {
+    background-color: rgba(100, 160, 255, 0.12);
+    border: 1px solid rgba(100, 160, 255, 0.25);
+    color: #80b4ff;
+}
+
+#saveTasksButton:hover {
+    background-color: rgba(100, 160, 255, 0.22);
+    border-color: rgba(100, 160, 255, 0.4);
+}
+
+
+/* ── Filter Buttons (All, Active, Completed) ── */
+#all, #active, #selected {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#all:hover, #active:hover, #selected:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgb(20, 194, 165);
+}
+
+/* ── Set Due Date Button ── */
+
+#setduedate {
+    background-color: rgba(40, 196, 40, 0.1);
+    border: 1px solid rgba(172, 192, 83, 0.25);
+    color: #acc053;
+
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    grid-column: 1 / -1;
+
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+#setduedate:hover {
+    background-color: rgba(172, 192, 83, 0.2);
+    transform: scale(1.03);
+}
+
+/* General Button Styling */
+button{
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+h3 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+#languageSelect {
+    padding: 10px 14px;
+    background-color: rgba(209, 13, 13, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    font-size: 14px;
+    color: rgba(67, 170, 113, 0.6);
+    outline: none;
+    cursor: pointer;
+    color-scheme: dark;
+    transition: border-color 0.3s;
+}
+options {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: rgba(122, 10, 10, 0.6);
+}
