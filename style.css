@@ -213,3 +213,38 @@ options {
     background-color: rgba(255, 255, 255, 0.06);
     color: rgba(122, 10, 10, 0.6);
 }
+
+#priorityInput {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    outline: none;
+    cursor: pointer;
+    color-scheme: dark;
+    transition: border-color 0.3s;
+}
+
+#priorityInput:focus {
+    border-color: #acc053;
+    color: rgb(175, 167, 167);
+}
+
+ /*I added these classes to style tasks based on their priority level. You can apply these classes to the task elements in your JavaScript code when creating or updating tasks.*/
+.high-priority {
+    color: red;
+    font-weight: bold;
+}
+
+.medium-priority {
+    color: orange;
+    font-weight: bold;
+}
+
+.low-priority {
+    color: green;
+    font-weight: bold;
+}
