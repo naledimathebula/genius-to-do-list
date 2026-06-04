@@ -1,6 +1,8 @@
 // Select Elements
 const taskInput = document.getElementById("taskInput");
 const dueDateInput = document.getElementById("dueDateInput");
+//I Added priority input//
+const priorityInput = document.getElementById("priorityInput");
 const addTaskButton = document.getElementById("addTaskButton");
 const taskList = document.getElementById("taskList");
 
@@ -25,7 +27,8 @@ taskInput.addEventListener("keypress", function (e) {
 function addTask() {
   const text = taskInput.value.trim();
   const dueDate = dueDateInput.value;
-
+  //I Added priority value//
+  const priority = priorityInput.value;
   if (text === "") {
     alert("Please enter a task");
     return;
@@ -35,6 +38,8 @@ function addTask() {
     id: Date.now(),
     text,
     dueDate,
+    //I Added priority to task object//
+    priority,
     completed: false,
   };
 
@@ -45,6 +50,8 @@ function addTask() {
 
   taskInput.value = "";
   dueDateInput.value = "";
+  //I Added and set Reset priority to default value//
+  priorityInput.value = "Low";
 }
 
 // Render Tasks
@@ -65,17 +72,22 @@ function renderTasks(filter = "all") {
     const li = document.createElement("li");
     li.classList.add("task-item");
 
+    //I Updated the innerHTML to include due date and priority//
     li.innerHTML = `
-      <span class="task-text ${task.completed ? "completed" : ""}">
-        ${task.text}
-        ${task.dueDate ? `(Due: ${task.dueDate})` : ""}
-      </span>
+  <span class="task-text ${task.completed ? "completed" : ""}">
+    ${task.text}
+    ${task.dueDate ? `(Due: ${task.dueDate})` : ""}
+    <br>
+    <span class="${task.priority.toLowerCase()}-priority">
+      Priority: ${task.priority}
+    </span>
+  </span>
 
-      <div>
-        <button class="complete-btn">✔</button>
-        <button class="delete-btn">X</button>
-      </div>
-    `;
+  <div>
+    <button class="complete-btn">✔</button>
+    <button class="delete-btn">X</button>
+  </div>
+`;
 
     // Complete Task
     li.querySelector(".complete-btn").addEventListener("click", () => {
